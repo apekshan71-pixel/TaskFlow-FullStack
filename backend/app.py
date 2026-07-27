@@ -8,7 +8,7 @@ from routes.tasks import tasks_bp
 
 
 def create_app():
-    app = Flask(_name_)
+    app = Flask(__name__)
 
     app.config["JWT_SECRET_KEY"] = "taskflow-secret-key"
 
