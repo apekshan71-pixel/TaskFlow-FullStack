@@ -1,14 +1,24 @@
 # Python
-backend/_pycache_/
+.venv/
+venv/
+env/
+backend/__pycache__/
 *.pyc
+*.pyo
 
 # Environment files
 .env
 
 # Node
+node_modules/
 frontend/node_modules/
 frontend/dist/
-__pycache__/*.pyc
+
+__pycache__/
+*.pyc
+
+.env
 
 # Database
 taskflow.db
+*.db

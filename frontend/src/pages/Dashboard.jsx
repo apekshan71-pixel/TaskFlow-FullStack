@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import TaskCard from '../components/TaskCard';
 import TaskForm from '../components/TaskForm';
 
+const API_BASE_URL = 'http://127.0.0.1:5000';
+
 function Dashboard({ token, onLogout }) {
   const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -27,7 +29,7 @@ function Dashboard({ token, onLogout }) {
     setError('');
 
     try {
-      const response = await fetch('https://taskflow-fullstack-0ff6.onrender.com', {
+      const response = await fetch(`${API_BASE_URL}/api/tasks`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -59,7 +61,7 @@ function Dashboard({ token, onLogout }) {
     const searchValue = searchTerm.toLowerCase();
     const matchesSearch = !searchValue
       || task.title.toLowerCase().includes(searchValue)
-      || task.description.toLowerCase().includes(searchValue);
+      || (task.description || '').toLowerCase().includes(searchValue);
 
     return matchesFilter && matchesSearch;
   });
