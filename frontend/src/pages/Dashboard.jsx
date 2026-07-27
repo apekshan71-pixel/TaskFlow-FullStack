@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import TaskCard from '../components/TaskCard';
 import TaskForm from '../components/TaskForm';
 
-const API_BASE_URL = 'http://127.0.0.1:5000';
+const API_BASE_URL = 'https://taskflow-backend-zt4k.onrender.com';
 
 function Dashboard({ token, onLogout }) {
   const [tasks, setTasks] = useState([]);
